@@ -1,0 +1,20 @@
+<div class="container">
+  <h1><%= @task.title %></h1>
+
+  <pre><%= @task.description %></pre>
+
+  <%= form_with url: task_solutions_path(@task), method: :post do %>
+    <textarea name="code" rows="12" class="code-box"
+              placeholder="# напиши Ruby код здесь"></textarea>
+
+    <button>Проверить</button>
+  <% end %>
+
+  <% if flash[:result] %>
+    <p class="<%= flash[:passed] ? 'done' : 'todo' %>">
+      <%= flash[:result] %>
+    </p>
+  <% end %>
+</div>
+
+

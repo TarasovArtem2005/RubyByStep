@@ -1,0 +1,78 @@
+/* app/assets/stylesheets/application.css */
+
+body {
+    font-family: monospace;
+    background: #111;
+    color: #eee;
+}
+
+.container {
+    max-width: 400px;
+    margin: 100px auto;
+}
+
+h1 {
+    color: #ff3b3b;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background: #222;
+    border: 1px solid #ff3b3b;
+    color: #fff;
+}
+
+button {
+    background: #ff3b3b;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+a {
+    color: #ff3b3b;
+    text-decoration: none;
+}
+
+.ruby {
+    color: #ff3b3b;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.status {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.done {
+    background: #3cff3c;
+}
+
+.todo {
+    background: #555;
+}
+.code-box {
+    width: 100%;
+    background: #111;
+    color: #ffdddd;
+    border: 1px solid #ff3b3b;
+    font-family: monospace;
+    padding: 10px;
+}
+

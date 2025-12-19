@@ -1,0 +1,20 @@
+<!-- app/views/sessions/new.html.erb -->
+<div class="container">
+  <h1>♦ Ruby Course ♦</h1>
+
+  <% if flash[:alert] %>
+    <p class="ruby"><%= flash[:alert] %></p>
+  <% end %>
+
+  <%= form_with url: login_path, method: :post do %>
+    <input type="email" name="email" placeholder="email">
+    <input type="password" name="password" placeholder="password">
+    <button>Войти</button>
+  <% end %>
+
+  <p>
+    Нет аккаунта?
+    <%= link_to "Регистрация", register_path %>
+  </p>
+</div>
+

@@ -1,0 +1,20 @@
+<!-- app/views/users/new.html.erb -->
+<div class="container">
+  <h1>♦ Регистрация ♦</h1>
+
+  <% @user.errors.full_messages.each do |msg| %>
+    <p class="ruby"><%= msg %></p>
+  <% end %>
+
+  <%= form_with model: @user do |f| %>
+    <%= f.email_field :email, placeholder: "email" %>
+    <%= f.password_field :password, placeholder: "password" %>
+    <%= f.password_field :password_confirmation, placeholder: "repeat password" %>
+    <button>Создать аккаунт</button>
+  <% end %>
+
+  <p>
+    Уже есть аккаунт?
+    <%= link_to "Войти", login_path %>
+  </p>
+</div>

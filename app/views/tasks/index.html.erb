@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>♦ Ruby задачи ♦</h1>
+
+  <ul>
+    <% @tasks.each do |task| %>
+      <% solution = @solutions[task.id] %>
+
+      <li>
+        <span class="status <%= solution&.passed ? 'done' : 'todo' %>"></span>
+
+        <%= link_to task.title, task_path(task) %>
+      </li>
+    <% end %>
+  </ul>
+</div>
+
