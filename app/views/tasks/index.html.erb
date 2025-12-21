@@ -1,16 +1,113 @@
 <div class="container">
-  <h1>♦ Ruby задачи ♦</h1>
+  <%= link_to "К регистрации", login_path, class: "btn" %>
 
-  <ul>
+  <h1 class="page-title">♦ Ruby задачи ♦</h1>
+
+  <ul class="task-list">
     <% @tasks.each do |task| %>
       <% solution = @solutions[task.id] %>
-
-      <li>
+      <li class="task-item">
         <span class="status <%= solution&.passed ? 'done' : 'todo' %>"></span>
-
-        <%= link_to task.title, task_path(task) %>
+        <%= link_to task.title, task_path(task), class: "task-link" %>
       </li>
     <% end %>
   </ul>
 </div>
+
+<style>
+    /* Общие стили страницы */
+    .container {
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+    }
+
+    /* Заголовок */
+    .page-title {
+        text-align: center;
+        font-size: 2em;
+        margin-bottom: 30px;
+        color: #c53030; /* Ruby красный */
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    /* Список задач */
+    .task-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .task-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        background-color: #fdf6f0;
+        border-left: 4px solid #c53030;
+        border-radius: 6px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .task-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Статус */
+    .status {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        margin-right: 12px;
+        border-radius: 50%;
+        border: 1px solid #c53030;
+    }
+
+    .status.done {
+        background-color: #48bb78; /* зелёный */
+        border-color: #48bb78;
+    }
+
+    .status.todo {
+        background-color: #e2e8f0; /* серый */
+    }
+
+    /* Ссылки на задачи */
+    .task-link {
+        text-decoration: none;
+        color: #c53030;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+    .task-link:hover {
+        color: #9b2c2c;
+    }
+    .btn {
+        position: fixed;          /* фиксируем кнопку на экране */
+        bottom: 20px;             /* отступ снизу */
+        right: 20px;              /* отступ справа */
+        background-color: #c53030; /* Ruby красный */
+        color: white;             /* текст белый */
+        font-weight: bold;
+        text-decoration: none;    /* убираем подчеркивание */
+        padding: 12px 20px;       /* внутренние отступы */
+        border-radius: 8px;       /* скругление углов */
+        box-shadow: 0 3px 6px rgba(0,0,0,0.2); /* тень */
+        transition: all 0.2s;    /* плавная анимация при hover */
+        display: inline-block;
+    }
+
+    .btn:hover {
+        background-color: #9b2c2c; /* темный оттенок при наведении */
+        transform: translateY(-2px); /* легкий эффект подъема */
+        box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    }
+
+
+</style>
+
 
