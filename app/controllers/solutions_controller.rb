@@ -3,28 +3,41 @@ class SolutionsController < ApplicationController
 
   def create
     task = Task.find(params[:task_id])
-    test = task.tests.first
+    tests = task.tests
 
-    full_code = params[:code] + "\n" + test.code
+    user_code = params[:code]
 
-    Rails.logger.debug "Full code:\n#{full_code}"
-    Rails.logger.debug "Expected output: #{test.expected_output}"
+    all_passed = true
+    results = []
 
-    output = run_ruby(full_code)
+    tests.each_with_index do |test, index|
+      full_code = user_code + "\n" + test.code
+      Rails.logger.debug "Running test #{index + 1}:\n#{full_code}"
 
-    Rails.logger.debug "Actual output: #{output}"
+      output = run_ruby(full_code)
+      passed = output == test.expected_output
 
-    passed = output == test.expected_output
+      Rails.logger.debug "Expected: #{test.expected_output}"
+      Rails.logger.debug "Actual: #{output}"
+      Rails.logger.debug "Passed: #{passed}"
+
+      results << { test_number: index + 1, passed: passed, output: output, expected: test.expected_output }
+      all_passed &&= passed
+    end
 
     solution = Solution.find_or_initialize_by(user: current_user, task: task)
-    solution.passed = passed
+    solution.passed = all_passed
     solution.save!
 
-    flash[:passed] = passed
-    flash[:result] = passed ? "✅ Задача решена!" : "❌ Неверный результат"
+
+    flash[:passed] = all_passed
+    flash[:result] = results.map do |r|
+      r[:passed] ? "✅ Test #{r[:test_number]} passed" : "❌ Test #{r[:test_number]} failed"
+    end.join("<br>").html_safe
 
     redirect_to task_path(task)
   end
+
 
 
   private

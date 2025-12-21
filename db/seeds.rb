@@ -32,3 +32,18 @@ func_hello.save!
 test = func_hello.tests.find_or_initialize_by(code: "puts greet 'Ruby'")
 test.expected_output = "Hello, Ruby\n"
 test.save!
+
+func_lst_sum = Task.find_or_initialize_by(title: "Сумма массива")
+func_lst_sum.description = <<~Text
+  Напиши метод sum(lst),
+  который возвращает сумму элементов массива lst.
+Text
+test = func_lst_sum.tests.find_or_initialize_by(code: "puts sum [1, 2, 3]")
+test.expected_output = "6\n"
+test.save!
+test = func_lst_sum.tests.find_or_initialize_by(code: "puts sum [9, 9, 9, 9]")
+test.expected_output = "36\n"
+test.save!
+test = func_lst_sum.tests.find_or_initialize_by(code: "puts sum []")
+test.expected_output = "0\n"
+test.save!
