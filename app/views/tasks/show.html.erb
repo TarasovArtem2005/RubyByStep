@@ -4,11 +4,35 @@
   <pre><%= @task.description %></pre>
 
   <%= form_with url: task_solutions_path(@task), method: :post do %>
-    <textarea name="code" rows="12" class="code-box"
-              placeholder="# напиши Ruby код здесь"></textarea>
+    <textarea id="code-editor" name="code" rows="12"># напиши Ruby код здесь</textarea>
+
+
 
     <button>Проверить</button>
   <% end %>
+  <script>
+      document.addEventListener("turbo:load", function () {
+          const textarea = document.getElementById("code-editor");
+          if (!textarea || textarea.dataset.cm) return;
+
+          textarea.dataset.cm = "true";
+
+          const editor = CodeMirror.fromTextArea(textarea, {
+              mode: "ruby",
+              lineNumbers: true,
+              indentUnit: 2,
+              tabSize: 2,
+              theme: "dracula"
+          });
+
+          editor.getWrapperElement().form.addEventListener("submit", function () {
+              editor.save();
+          });
+      });
+
+  </script>
+
+
 
   <% if flash[:result] %>
     <p class="<%= flash[:passed] ? 'done' : 'todo' %>">
