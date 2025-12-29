@@ -132,3 +132,90 @@ test.save!
 test2 = sum_to_n_task.tests.find_or_initialize_by(code: "puts sum_to_n(10)")
 test2.expected_output = "55\n"
 test2.save!
+
+
+# 11. Максимум из трёх чисел
+max_three_task = Task.find_or_initialize_by(title: "Максимум из трёх")
+max_three_task.description = "Напишите метод max_of_three(a, b, c), который возвращает максимальное из трёх переданных чисел."
+max_three_task.save!
+test1 = max_three_task.tests.find_or_initialize_by(code: "puts max_of_three(5, 12, 8)")
+test1.expected_output = "12\n"
+test1.save!
+test2 = max_three_task.tests.find_or_initialize_by(code: "puts max_of_three(-1, -5, -10)")
+test2.expected_output = "-1\n"
+test2.save!
+test3 = max_three_task.tests.find_or_initialize_by(code: "puts max_of_three(7, 7, 7)")
+test3.expected_output = "7\n"
+test3.save!
+
+# 12. Чётное число
+even_task = Task.find_or_initialize_by(title: "Чётное число")
+even_task.description = "Напишите метод even?(n), который возвращает true, если число чётное, и false, если нечётное."
+even_task.save!
+test1 = even_task.tests.find_or_initialize_by(code: "puts even?(10)")
+test1.expected_output = "true\n"
+test1.save!
+test2 = even_task.tests.find_or_initialize_by(code: "puts even?(7)")
+test2.expected_output = "false\n"
+test2.save!
+test3 = even_task.tests.find_or_initialize_by(code: "puts even?(0)")
+test3.expected_output = "true\n"
+test3.save!
+test4 = even_task.tests.find_or_initialize_by(code: "puts even?(-4)")
+test4.expected_output = "true\n"
+test4.save!
+
+# 13. Палиндром
+palindrome_task = Task.find_or_initialize_by(title: "Палиндром")
+palindrome_task.description = <<~Text
+  Напишите метод palindrome?(str), который возвращает true, если строка является палиндромом 
+  (читается одинаково слева направо и справа налево), и false в противном случае.
+  Регистр букв игнорировать, пробелы и знаки препинания не учитывать.
+  
+  Примеры:
+  palindrome?("A man a plan a canal Panama") => true
+  palindrome?("race a car") => false
+  palindrome?("Was it a car or a cat I saw") => true
+Text
+palindrome_task.save!
+test1 = palindrome_task.tests.find_or_initialize_by(code: "puts palindrome?('A man a plan a canal Panama')")
+test1.expected_output = "true\n"
+test1.save!
+test2 = palindrome_task.tests.find_or_initialize_by(code: "puts palindrome?('hello')")
+test2.expected_output = "false\n"
+test2.save!
+test3 = palindrome_task.tests.find_or_initialize_by(code: "puts palindrome?('Was it a car or a cat I saw')")
+test3.expected_output = "true\n"
+test3.save!
+test4 = palindrome_task.tests.find_or_initialize_by(code: "puts palindrome?('No lemon, no melon')")
+test4.expected_output = "true\n"
+test4.save!
+
+# 14. Количество гласных
+vowels_task = Task.find_or_initialize_by(title: "Количество гласных")
+vowels_task.description = <<~Text
+  Напишите метод count_vowels(str), который возвращает количество гласных букв в строке str.
+  Гласные: a, e, i, o, u, y (как в английском алфавите).
+  Регистр не важен. Только буквы, другие символы игнорировать.
+  
+  Примеры:
+  count_vowels("hello") => 2
+  count_vowels("Ruby") => 1
+  count_vowels("Why?") => 1
+Text
+vowels_task.save!
+test1 = vowels_task.tests.find_or_initialize_by(code: "puts count_vowels('hello')")
+test1.expected_output = "2\n"
+test1.save!
+test2 = vowels_task.tests.find_or_initialize_by(code: "puts count_vowels('Ruby')")
+test2.expected_output = "1\n"
+test2.save!
+test3 = vowels_task.tests.find_or_initialize_by(code: "puts count_vowels('education')")
+test3.expected_output = "5\n"
+test3.save!
+test4 = vowels_task.tests.find_or_initialize_by(code: "puts count_vowels('Why?')")
+test4.expected_output = "1\n"
+test4.save!
+test5 = vowels_task.tests.find_or_initialize_by(code: "puts count_vowels('')")
+test5.expected_output = "0\n"
+test5.save!
